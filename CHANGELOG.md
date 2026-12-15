@@ -4,6 +4,10 @@
 
 - 修复 Android 11 及以上仅有 SAF 树授权、尚未授予「所有文件访问」时，依赖目录路径的外置引擎与内置引擎因 `File.isDirectory` 或 `MediaStore.Downloads` 查询失败返回 `null` 而跳过权限门禁直接提示目录不可用的问题：共享门禁在缺失权限时回退到同一目录的候选本地路径或 MediaStore 下载判定并拉起授权（同时覆盖 Ren'Py 自动版本未校验分支），保留可移动存储 Kirikiri SAF 镜像免授权与 Ethornell 词法拒收边界。
 
+- 项目许可证由 GPL-2.0-only 升级为 GPL-3.0-or-later；各随包引擎运行库与第三方组件仍按各自许可证分发。
+
+- 构建时从 krsdl3-android 的固定 GitHub Release 下载 krkrsdl3 和 SDL3，校验两份库的 SHA-256。APK 内的运行库版本和分发路径保持不变。
+
 - 恢复提供「悬浮按钮」导航样式：应用设置可选择，展开后长按主按钮可拖动并记住位置，设置页提供「重置悬浮按钮位置」；之前保存的悬浮按钮样式与位置继续生效。Android 12 以下以实底显示。
 
 - Ethornell / BGI 更新至 `3ec7ebc`，新增可选的文本高分辨率渲染，支持单游戏覆盖。改进新版 BGI 的字体、窗口、句子调用、中文字体枚举、音量衰减与存档目录读写检查。游戏根目录的 `config.toml` 支持用 `[game]` 下的 `api-set` 指定 BP API 集。
